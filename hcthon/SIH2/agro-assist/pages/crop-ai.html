@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop AI - AgroAssist</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <main class="app crop-ai-page">
+        <header class="page-header">
+            <a href="../index.html" class="back-btn" aria-label="Back to dashboard">&larr;</a>
+            <h1>Crop Health Check</h1>
+        </header>
+        <p class="page-description">Upload a clear photo of the affected leaf or crop.</p>
+        <section class="upload-box">
+            <div class="upload-icon" aria-hidden="true">&#128247;</div>
+            <h2>Upload Crop Photo</h2>
+            <p>Choose a well-lit JPG, PNG, or WebP photo up to 10 MB.</p>
+            <label for="cropImage" class="upload-btn">Choose Image</label>
+            <input type="file" id="cropImage" accept="image/jpeg,image/png,image/webp" hidden>
+        </section>
+        <section class="preview-section" id="previewSection">
+            <h2>Image Preview</h2>
+            <img id="cropPreview" class="crop-preview" alt="Selected crop photo">
+        </section>
+        <button class="analyze-btn" id="analyzeBtn" type="button" disabled>Analyze Crop</button>
+        <p id="analysisStatus" class="analysis-status" role="status" aria-live="polite"></p>
+        <section class="result-card" id="resultCard" aria-live="polite">
+            <h2>&#129302; Crop Health Result</h2>
+            <div class="result-item"><span>Crop</span><strong id="resultCrop">-</strong></div>
+            <div class="result-item"><span>Disease</span><strong id="resultDisease">-</strong></div>
+            <div class="result-item"><span>Confidence</span><strong id="resultConfidence">-</strong></div>
+            <div class="advisory">
+                <h3>&#128161; Advisory</h3>
+                <p id="resultAdvisory"></p>
+            </div>
+        </section>
+    </main>
+    <script src="../js/app.js"></script>
+</body>
+</html>
