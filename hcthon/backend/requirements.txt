@@ -1,3 +1,5 @@
 Flask>=3.0,<4.0
 Flask-JWT-Extended>=4.6,<5.0
 bcrypt>=4.0,<5.0
+gunicorn
+Pillow>=10.0,<12.0
