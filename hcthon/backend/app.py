@@ -650,7 +650,7 @@ def _analyze_with_gemini(api_key, image_b64, mime_type):
         "generationConfig": {"temperature": 0.3, "maxOutputTokens": 300}
     }).encode("utf-8")
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key={api_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={api_key}"
     req = Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
 
     try:
