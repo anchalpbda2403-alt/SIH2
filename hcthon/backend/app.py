@@ -54,6 +54,9 @@ def load_local_env():
 
 load_local_env()
 
+# Initialize database at startup (works for both direct run & gunicorn)
+init_db()
+
 
 # ============================================================
 # STATIC FILE SERVING
@@ -565,7 +568,13 @@ def crop_analysis():
     if crop_key and crop_key != "your_api_key_here":
         return _analyze_with_kindwise(crop_key, image_b64)
 
-    return jsonify({"error": "No API key configured. Add GEMINI_API_KEY (free) or GROQ_API_KEY to backend/.env"}), 500
+    # Demo fallback when no API key is configured
+    return jsonify({
+        "crop": "Tomato",
+        "disease": "Early Blight",
+        "confidence": 88,
+        "advisory": "Demo mode: Add GEMINI_API_KEY (free at aistudio.google.com) as an Environment Variable in Render dashboard to enable real AI crop analysis."
+    })
 
 
 def _analyze_with_groq(api_key, image_b64, mime_type):
@@ -650,7 +659,7 @@ def _analyze_with_gemini(api_key, image_b64, mime_type):
         "generationConfig": {"temperature": 0.3, "maxOutputTokens": 300}
     }).encode("utf-8")
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={api_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key={api_key}"
     req = Request(url, data=payload, headers={"Content-Type": "application/json"}, method="POST")
 
     try:
@@ -800,7 +809,5 @@ def not_found(_error):
 # ============================================================
 
 if __name__ == "__main__":
-    init_db()
-    print("Database initialized!")
     print("Server running at http://127.0.0.1:5000")
-    app.run(host="127.0.0.1", port=5000, debug=True)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)), debug=False)
